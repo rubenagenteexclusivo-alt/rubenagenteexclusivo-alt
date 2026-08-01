@@ -32,3 +32,10 @@ Soy **Agente Exclusivo de CASER Seguros**, especializado en:
 
             > *"Proteger lo que construyes es tan importante como construirlo."*
             > 
+
+---
+
+### 🧠 Infraestructura de IA
+
+Acceso estandarizado a modelos de IA mediante **NVIDIA AI Build** (API compatible con OpenAI).
+Ver [`docs/infraestructura-nvidia-ai.md`](docs/infraestructura-nvidia-ai.md) y los [ejemplos de cliente](examples/).
