@@ -20,10 +20,14 @@ confirmar por Rubén; `[PENDIENTE]` = dato que solo él puede aportar.
 | `constructor-agente-skills` | Mantenimiento | Lista |
 
 ## Para arrancar
-1. **Prospección (prioridad):** `cd lead-pipeline && npm install && cp .env.example .env`,
-   poner la clave de la API, cargar empresas reales en `data/sample-leads.json`
-   (con su fuente) y ejecutar `DRY_RUN=true npm start`. Revisar cualificados y
-   descartados antes de la ejecución real.
+1. **Prospección (prioridad):**
+   - `cd lead-pipeline && npm install && cp .env.example .env` y poner la clave de la API.
+   - `mkdir -p ../agente/datos/prospeccion` y copiar ahí los ejemplos
+     `data/sample-leads.json` → `leads.json` y `data/suppression-list.json`.
+   - Sustituir su contenido por empresas reales (con su fuente) y por los
+     clientes actuales y bajas. Nunca en `lead-pipeline/data/`, que está en git.
+   - `DRY_RUN=true npm start`. Revisar cualificados y descartados antes de la
+     ejecución real. Sin lista de supresión el pipeline se detiene a propósito.
 2. **Cartera:** exportar del portal el listado de pólizas/vencimientos a
    `agente/datos/portal/` y pedir "parte diario".
 3. Copiar `agente/plantillas/registro-actividad.csv` a `agente/datos/` para

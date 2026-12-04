@@ -20,10 +20,10 @@ const client = new Anthropic({ apiKey: CONFIG.anthropicKey });
  * @param {string} opts.system  prompt de sistema (rol/contexto)
  * @param {string} opts.user    contenido del turno de usuario
  * @param {object} opts.schema  JSON Schema de la respuesta esperada
- * @param {number} [opts.maxTokens=2000]
+ * @param {number} [opts.maxTokens=16000]  incluye el razonamiento previo
  * @returns {Promise<object>} respuesta parseada
  */
-async function completeJson({ system, user, schema, maxTokens = 2000 }) {
+async function completeJson({ system, user, schema, maxTokens = 16000 }) {
   const response = await client.messages.create({
     model: CONFIG.model,
     max_tokens: maxTokens,
@@ -38,6 +38,12 @@ async function completeJson({ system, user, schema, maxTokens = 2000 }) {
 
   if (response.stop_reason === 'refusal') {
     throw new Error('La solicitud fue rechazada por los clasificadores de seguridad.');
+  }
+
+  // El razonamiento consume parte de max_tokens: si se agota, el JSON llega
+  // cortado. Se detecta aqui con un mensaje claro en vez de fallar al parsear.
+  if (response.stop_reason === 'max_tokens') {
+    throw new Error(`Respuesta cortada por max_tokens (${maxTokens}); sube el limite.`);
   }
 
   // Con output_config.format el primer bloque de texto contiene JSON valido.

@@ -106,7 +106,6 @@ async function qualifyLead(lead) {
     system: SYSTEM_PROMPT,
     user,
     schema: ICP_SCHEMA,
-    maxTokens: 1500,
   });
 }
 

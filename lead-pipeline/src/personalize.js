@@ -78,7 +78,6 @@ async function personalizeLead(lead, icp) {
     system: SYSTEM_PROMPT,
     user,
     schema: COPY_SCHEMA,
-    maxTokens: 1200,
   });
 }
 

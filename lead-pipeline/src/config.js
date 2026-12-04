@@ -28,10 +28,13 @@ const CONFIG = {
   rateLimitMs: Number.parseInt(process.env.RATE_LIMIT_MS || '1200', 10),
 
   // Rutas de datos.
+  // Rutas de datos. Los datos reales (empresas y clientes) deben vivir fuera
+  // de git: ver INPUT_FILE / SUPPRESSION_FILE / OUTPUT_DIR en .env.example.
+  // Los valores por defecto son solo los ficheros de ejemplo del repositorio.
   paths: {
-    input: 'data/sample-leads.json',
-    suppression: 'data/suppression-list.json',
-    outputDir: 'data/output',
+    input: process.env.INPUT_FILE || 'data/sample-leads.json',
+    suppression: process.env.SUPPRESSION_FILE || 'data/suppression-list.json',
+    outputDir: process.env.OUTPUT_DIR || 'data/output',
   },
 };
 

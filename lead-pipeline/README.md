@@ -70,7 +70,10 @@ DRY_RUN=true npm start
 npm start
 ```
 
-Los leads de entrada se leen de `data/sample-leads.json` (o `INPUT_FILE`).
+Los leads de entrada se leen de `INPUT_FILE` y la supresión de `SUPPRESSION_FILE`.
+Con los datos reales apuntan a `agente/datos/prospeccion/`, fuera de git (ver
+`.env.example`); los ficheros de `data/` son solo ejemplos. Si falta la lista de
+supresión, el pipeline se detiene.
 La salida a fichero se escribe en `data/output/` (JSON + CSV) junto con el
 log auditable `pipeline.log.jsonl`.
 
@@ -85,6 +88,7 @@ log auditable `pipeline.log.jsonl`.
 | `ICP_MIN_SCORE` | Umbral mínimo de ICP Score (0-100). |
 | `DRY_RUN` | `true` para no realizar exportación externa. |
 | `RATE_LIMIT_MS` | Pausa entre leads (buena práctica de API). |
+| `INPUT_FILE` / `SUPPRESSION_FILE` / `OUTPUT_DIR` | Rutas de datos reales, fuera de git. |
 
 ## Cumplimiento normativo
 

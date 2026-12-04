@@ -13,14 +13,20 @@ La cualificación, supresión, personalización y exportación las hace
 `lead-pipeline/` (ver su `README.md`). Esta skill **no** redefine su ICP, sus
 reglas ni su copy: decide cuándo usarlo y qué hacer con su salida.
 
+## Dónde van los datos
+Empresas reales, lista de supresión y resultados viven en
+`agente/datos/prospeccion/` (fuera de git), configurados en `lead-pipeline/.env`
+(`INPUT_FILE`, `SUPPRESSION_FILE`, `OUTPUT_DIR`). Los ficheros de
+`lead-pipeline/data/` son solo ejemplos: nunca escribas datos reales en ellos.
+
 ## Cuándo y cómo
-- Lista de empresas → convertirla al formato de `lead-pipeline/data/sample-leads.json`
+- Lista de empresas → convertirla al formato de `lead-pipeline/data/sample-leads.json` y guardarla en `agente/datos/prospeccion/leads.json`
   e indicar siempre la fuente y la base de licitud de cada una.
 - Ejecutar primero en prueba (`DRY_RUN=true npm start` en `lead-pipeline/`) y
   enseñar a Rubén cualificados y descartados con su motivo antes de exportar.
 - Una sola empresa con información pública → se puede cualificar aquí mismo
   con el mismo criterio de `lead-pipeline/src/qualify.js`.
-- Clientes actuales y bajas van en `lead-pipeline/data/suppression-list.json`;
+- Clientes actuales y bajas van en `agente/datos/prospeccion/suppression-list.json`;
   no se contacta a nadie de esa lista. Antes de cada ejecución, contrástala con
   la última exportación de cartera (`datos-agente`) y propone las altas que falten.
 - Fuentes lícitas habituales: licitaciones públicas de obra, licencias de obra

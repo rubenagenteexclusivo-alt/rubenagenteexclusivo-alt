@@ -25,11 +25,14 @@ let suppressionSet = null;
 function loadSuppression() {
   if (suppressionSet) return suppressionSet;
 
-  let raw = { companies: [], domains: [], cifs: [] };
+  // Falla en cerrado: sin lista de supresion no se procesa ningun lead, para
+  // no contactar nunca a un cliente o a una baja por una ruta mal configurada.
+  if (!fs.existsSync(CONFIG.paths.suppression)) {
+    throw new Error(`No se encontro la lista de supresion: ${CONFIG.paths.suppression}`);
+  }
+  let raw;
   try {
-    if (fs.existsSync(CONFIG.paths.suppression)) {
-      raw = JSON.parse(fs.readFileSync(CONFIG.paths.suppression, 'utf8'));
-    }
+    raw = JSON.parse(fs.readFileSync(CONFIG.paths.suppression, 'utf8'));
   } catch (err) {
     throw new Error(`No se pudo leer la lista de supresion: ${err.message}`);
   }
