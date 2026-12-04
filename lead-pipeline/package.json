@@ -1,0 +1,17 @@
+{
+  "name": "lead-pipeline-caser",
+  "version": "0.1.0",
+  "description": "Pipeline B2B conforme (RGPD/LSSI) de calificacion ICP, personalizacion y exportacion de leads de construccion para Agente Exclusivo CASER.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:dry": "DRY_RUN=true node index.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0"
+  }
+}
