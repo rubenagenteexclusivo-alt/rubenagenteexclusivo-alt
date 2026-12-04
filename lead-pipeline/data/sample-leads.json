@@ -1,0 +1,47 @@
+[
+  {
+    "company": "Construcciones Álvarez Hermanos, S.L.",
+    "cif": "B12345678",
+    "website": "https://construccionesalvarez.example",
+    "sector": "Construcción de edificios residenciales",
+    "location": "Valladolid",
+    "description": "Constructora principal con 30 años de experiencia en promoción y construcción de edificios de viviendas en altura. Actualmente ejecutan dos promociones de 40 y 60 viviendas en Valladolid capital.",
+    "source": "Directorio público de empresas constructoras"
+  },
+  {
+    "company": "Promociones Ribera del Duero, S.A.",
+    "cif": "A87654321",
+    "website": "https://riberapromociones.example",
+    "sector": "Promoción inmobiliaria",
+    "location": "Aranda de Duero",
+    "description": "Promotora de obra nueva residencial. Dossier público indica dos promociones de vivienda unifamiliar adosada en marcha y suelo finalista para 2026.",
+    "source": "Licitación pública / registro mercantil"
+  },
+  {
+    "company": "Instalaciones Eléctricas Torres, S.L.",
+    "cif": "B11223344",
+    "website": "https://electricastorres.example",
+    "sector": "Instalaciones eléctricas de baja tensión",
+    "location": "Palencia",
+    "description": "Empresa instaladora eléctrica que trabaja como subcontrata en reformas y mantenimiento. No promueve ni ejecuta obra de edificación como contratista principal.",
+    "source": "Directorio público de empresas"
+  },
+  {
+    "company": "Obra Civil del Norte, S.A.",
+    "cif": "A55667788",
+    "website": "https://obracivilnorte.example",
+    "sector": "Obra civil e infraestructuras",
+    "location": "Burgos",
+    "description": "Contratista de obra civil (viales, saneamiento, urbanizaciones) adjudicataria habitual de licitaciones públicas. Ejecuta proyectos de tamaño medio-alto para administraciones.",
+    "source": "Plataforma de contratación del sector público"
+  },
+  {
+    "company": "Reformas del Hogar Paco",
+    "cif": "12345678Z",
+    "website": "",
+    "sector": "Reformas para particulares",
+    "location": "Segovia",
+    "description": "Autónomo dedicado a pequeñas reformas de baños y cocinas para clientes particulares. Sin obra nueva ni proyectos de edificación de entidad.",
+    "source": "Directorio local"
+  }
+]

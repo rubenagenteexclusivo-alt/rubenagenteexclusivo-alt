@@ -1,0 +1,12 @@
+{
+  "_comment": "Lista de exclusion (supresion). Empresas que ya son clientes de CASER, bajas/unsubscribe o exclusiones manuales. Se comprueba ANTES de cualquier accion comercial para garantizar el cumplimiento normativo continuo.",
+  "companies": [
+    "Promociones Ribera del Duero, S.A."
+  ],
+  "domains": [
+    "clienteexistente.example"
+  ],
+  "cifs": [
+    "A00000000"
+  ]
+}
