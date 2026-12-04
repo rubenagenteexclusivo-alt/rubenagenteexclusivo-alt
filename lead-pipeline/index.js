@@ -3,6 +3,7 @@
 const fs = require('fs');
 const { CONFIG, validateConfig } = require('./src/config');
 const { processLeadsPipeline } = require('./src/pipeline');
+const { loadSuppression } = require('./src/suppression');
 
 /**
  * Punto de entrada del pipeline conforme de leads de construccion.
@@ -11,7 +12,7 @@ const { processLeadsPipeline } = require('./src/pipeline');
  *   node index.js                 # ejecucion normal (segun EXPORT_TARGET)
  *   DRY_RUN=true node index.js    # prueba sin exportacion externa
  *
- * Lee los leads de data/sample-leads.json (o INPUT_FILE si se define).
+ * Lee los leads de INPUT_FILE y la supresion de SUPPRESSION_FILE (ver .env.example).
  */
 async function main() {
   const errors = validateConfig();
@@ -22,7 +23,17 @@ async function main() {
     process.exit(1);
   }
 
-  const inputFile = process.env.INPUT_FILE || CONFIG.paths.input;
+  // La lista de supresion se carga antes de tocar ningun lead: si falta o no
+  // se puede leer, el pipeline se detiene aqui con un unico aviso.
+  try {
+    loadSuppression();
+  } catch (err) {
+    console.error(err.message);
+    console.error('Sin lista de supresion no se procesa ningun lead. Revisa SUPPRESSION_FILE.');
+    process.exit(1);
+  }
+
+  const inputFile = CONFIG.paths.input;
   if (!fs.existsSync(inputFile)) {
     console.error(`No se encontro el fichero de leads: ${inputFile}`);
     process.exit(1);
