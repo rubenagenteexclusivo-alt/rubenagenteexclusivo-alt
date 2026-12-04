@@ -73,3 +73,15 @@ Todas las skills operativas leen de estas tres en lugar de repetir la informaci�
 3. ¿Tienes una propuesta o correo real que te guste para usarlo como ejemplo?
 4. ¿Qué cosas no debes decir o prometer nunca a un cliente?
 5. ¿Usas el portal de CASER para tarificar? ¿Qué datos te pide?
+
+## Estado (2026-12-04)
+Nivel 0 cerrado con respuestas de Rubén y supuestos de trabajo:
+- Objetivo: automatizar la gestión administrativa y el control de toda la
+  cartera (construcción, multirriesgo, convenios colectivos y resto de ramos),
+  con todas las áreas integradas, y empezar a prospectar.
+- Portal del mediador: sin acceso para el agente; Rubén trabaja en él y el
+  agente prepara fichas e interpreta lo que él exporta.
+- Correos: convencionales, responder al concepto y sin faltar a la verdad.
+- Gobierno: Rubén supervisa todo; nada sale sin su aprobación.
+- Ejemplos reales: pendientes de anonimizar; se añadirán a `agente/ejemplos/`.
+Lo no confirmado está marcado `[HIPÓTESIS]` en las skills.

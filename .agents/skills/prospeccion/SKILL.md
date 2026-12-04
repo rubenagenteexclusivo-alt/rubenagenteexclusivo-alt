@@ -21,7 +21,12 @@ reglas ni su copy: decide cuándo usarlo y qué hacer con su salida.
 - Una sola empresa con información pública → se puede cualificar aquí mismo
   con el mismo criterio de `lead-pipeline/src/qualify.js`.
 - Clientes actuales y bajas van en `lead-pipeline/data/suppression-list.json`;
-  no se contacta a nadie de esa lista.
+  no se contacta a nadie de esa lista. Antes de cada ejecución, contrástala con
+  la última exportación de cartera (`datos-agente`) y propone las altas que falten.
+- Fuentes lícitas habituales: licitaciones públicas de obra, licencias de obra
+  publicadas, registros y directorios de empresas, y formularios web propios.
+- Los cualificados pasan al registro de actividad como "cualificado" y el
+  seguimiento lo lleva `seguimiento-clientes`.
 
 ## Límites (heredados del pipeline)
 - Solo datos públicos de empresa o leads inbound con consentimiento. Sin

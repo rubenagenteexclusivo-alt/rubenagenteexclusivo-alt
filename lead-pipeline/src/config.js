@@ -10,8 +10,8 @@ require('dotenv').config();
 const CONFIG = {
   anthropicKey: process.env.ANTHROPIC_API_KEY,
 
-  // Modelo de Claude. Opus 4.8 es el mas capaz para razonamiento de negocio.
-  model: process.env.CLAUDE_MODEL || 'claude-opus-4-8',
+  // Modelo de Claude. Opus 5.5 es el mas capaz para razonamiento de negocio.
+  model: process.env.CLAUDE_MODEL || 'claude-opus-5-5',
 
   // Salida: 'file' | 'webhook' | 'hubspot'
   exportTarget: (process.env.EXPORT_TARGET || 'file').toLowerCase(),

@@ -1,22 +1,35 @@
 ---
 name: definiciones-seguros
 description: >
-  Contexto de DEFINICIONES: significado exacto en este negocio de términos y
-  estados propios (condiciones de Decenal, estados de propuesta y de
-  documentación, segmentos, prospecto cualificado). Cárgala cuando aparezca un
-  término propio o haya que clasificar algo.
+  Contexto de DEFINICIONES: estados comunes que comparten todas las áreas
+  (propuesta, documentación, siniestro, renovación, prospecto), segmentos de
+  cartera y condiciones propias como las de la Decenal. Cárgala al clasificar,
+  al actualizar el registro de actividad o cuando aparezca un término propio.
 ---
 
 # Definiciones internas
 
-Solo lo que tiene significado propio en este negocio. Los conceptos estándar del
-seguro (TRC, Decenal, PEM, OCT, franquicia…) no se definen: el modelo ya los conoce.
+Los conceptos estándar del seguro (TRC, Decenal, PEM, OCT, franquicia…) no se
+definen: el modelo ya los conoce. Aquí solo lo que tiene significado propio.
+Todo lo marcado [HIPÓTESIS] es un supuesto de trabajo hasta que Rubén lo confirme.
 
+## Estados comunes [HIPÓTESIS]
+| Área | Estados (en orden) |
+|---|---|
+| Prospecto | identificado → cualificado → primer contacto → reunión → propuesta / descartado |
+| Propuesta | datos incompletos → ficha para el portal → tarificada → enviada → aceptada / rechazada / perdida |
+| Documentación | solicitada → recordatorio 1 → recordatorio 2 → llamada → recibida |
+| Renovación | por revisar (90 d) → revisada (60 d) → comunicada (30 d) → renovada / anulada |
+| Recibo | emitido → devuelto → reclamado → cobrado / anulado |
+| Siniestro | aviso recibido → declarado en portal → en tramitación → cerrado |
+
+## Segmentos de cartera [HIPÓTESIS]
+Promotoras · constructoras y subcontratas · pymes y autónomos · particulares.
+
+## Otros
 | Término | Significado aquí |
 |---|---|
-| Condiciones para emitir Decenal | [PENDIENTE confirmar: informe favorable de la OCT, recepción de obra…] |
-| Estados de una propuesta | [PENDIENTE: p. ej. datos incompletos → en suscripción → enviada → aceptada / rechazada] |
-| Estados de documentación | [PENDIENTE: p. ej. solicitada → recordatorio 1 → recordatorio 2 → escalar a llamada] |
-| Segmentos de cartera | [PENDIENTE: p. ej. promotores, constructoras, pymes, particulares] |
+| Condiciones para emitir Decenal | [HIPÓTESIS: informe favorable de la OCT y acta de recepción] [PENDIENTE confirmar las de CASER] |
 | Prospecto cualificado (ICP) | El que define `lead-pipeline/src/qualify.js`; no se redefine aquí |
-| Cliente activo | [PENDIENTE] |
+| Cliente activo | [HIPÓTESIS: al menos una póliza en vigor] |
+| Propuesta perdida | [HIPÓTESIS: sin respuesta tras el último recordatorio] |

@@ -43,7 +43,7 @@ Este pipeline está diseñado para trabajar **solo** con:
 | Fichero | Responsabilidad |
 |---|---|
 | `src/config.js` | Configuración central desde variables de entorno. |
-| `src/anthropic.js` | Cliente de Claude (`claude-opus-4-8`) con salida JSON validada. |
+| `src/anthropic.js` | Cliente de Claude (`claude-opus-5-5`) con salida JSON validada. |
 | `src/suppression.js` | Módulo de exclusión: comprueba la lista local antes de actuar. |
 | `src/qualify.js` | Calificación ICP: rol, tipo de obra, necesidad de TRC/Decenal, ICP Score. |
 | `src/personalize.js` | Icebreaker y propuesta de valor adaptados al tipo de obra. |

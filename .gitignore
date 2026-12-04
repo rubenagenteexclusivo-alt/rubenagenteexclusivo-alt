@@ -1,0 +1,4 @@
+# Datos de clientes: nunca al repositorio
+agente/datos/*
+!agente/datos/LEEME.md
+.env

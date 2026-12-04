@@ -1,48 +1,64 @@
 # Plan de validación y poda
 
 ## Estado (2026-12-04)
+Construido con las hipótesis de trabajo acordadas. `[HIPÓTESIS]` = supuesto a
+confirmar por Rubén; `[PENDIENTE]` = dato que solo él puede aportar.
+
 | Skill | Tipo | Estado |
 |---|---|---|
-| `propuesta-construccion` | Operativa | Borrador · faltan criterio de riesgos y ejemplo real |
-| `seguimiento-clientes` | Operativa | Borrador · faltan cadencias de recordatorio |
-| `prospeccion` | Operativa | Lista · depende de `lead-pipeline/` (aún en la rama `claude/lead-pipeline-architecture-4aijzg`) |
-| `datos-agente` | Contexto | Pendiente · rutas de cartera, plantillas y tarificación |
-| `diseno-marca` | Contexto | Pendiente · logo/plantilla autorizados, firma, registro DGSFP, textos legales |
-| `definiciones-seguros` | Contexto | Pendiente · condiciones Decenal y estados |
+| `parte-diario` | Operativa · integración | Lista para probar |
+| `bandeja-correo` | Operativa | Lista para probar · falta firma real |
+| `gestion-cartera` | Operativa | Lista para probar · falta cómo se regulariza un recibo |
+| `propuesta-construccion` | Operativa | Lista para probar · faltan criterio de riesgos y ejemplo |
+| `propuesta-empresa` | Operativa | Lista para probar · faltan prioridades por actividad |
+| `gestion-siniestros` | Operativa | Lista para probar |
+| `seguimiento-clientes` | Operativa | Lista · cadencias en hipótesis |
+| `prospeccion` | Operativa | Lista · el pipeline necesita `ANTHROPIC_API_KEY` en `lead-pipeline/.env` |
+| `datos-agente` | Contexto | Hipótesis · rutas de clientes y plantillas, flujo del portal |
+| `definiciones-seguros` | Contexto | Hipótesis · estados, segmentos, Decenal |
+| `diseno-marca` | Contexto | Pendiente · logo/plantilla autorizados, firma, DGSFP, textos legales |
 | `constructor-agente-skills` | Mantenimiento | Lista |
 
-Siguientes skills (Nivel 1, en este orden): `renovaciones-cartera`,
-`gestion-siniestros`, `propuesta-empresa`.
-
-## Antes de usarlo en real
-1. Sustituir los `[PENDIENTE]` de las skills de contexto: es lo único que el
-   modelo no puede adivinar. Las respuestas del Nivel 0 llegaron como plantilla;
-   lo que aparece como "p. ej." está sin confirmar.
-2. Subir a `agente/ejemplos/` 1 propuesta y 2–3 correos anonimizados.
-3. Fusionar la rama del `lead-pipeline` para que `prospeccion` lo encuentre.
+## Para arrancar
+1. **Prospección (prioridad):** `cd lead-pipeline && npm install && cp .env.example .env`,
+   poner la clave de la API, cargar empresas reales en `data/sample-leads.json`
+   (con su fuente) y ejecutar `DRY_RUN=true npm start`. Revisar cualificados y
+   descartados antes de la ejecución real.
+2. **Cartera:** exportar del portal el listado de pólizas/vencimientos a
+   `agente/datos/portal/` y pedir "parte diario".
+3. Copiar `agente/plantillas/registro-actividad.csv` a `agente/datos/` para
+   empezar el registro.
 
 ## Pruebas de activación
 | Petición de prueba | Skill esperada |
 |---|---|
-| "Prepárame una propuesta de TRC para esta obra" | propuesta-construccion (+ contexto) |
-| "Revisa este proyecto y dime qué riesgos ves" | propuesta-construccion |
-| "Al promotor X le falta la licencia y el informe de la OCT, reclámaselo" | seguimiento-clientes |
-| "¿Qué tengo pendiente con Construcciones Y?" | seguimiento-clientes (+ datos-agente) |
-| "Cualifica esta lista de constructoras de Valladolid" | prospeccion |
-| "Crea una skill para gestionar siniestros" | constructor-agente-skills |
+| "Ponme al día" / "¿Qué tengo hoy?" | parte-diario |
+| "Contesta a este correo" | bandeja-correo |
+| "Vencimientos de los próximos 60 días" | gestion-cartera |
+| "Me han devuelto el recibo de X" | gestion-cartera |
+| "Prepárame una propuesta de TRC para esta obra" | propuesta-construccion |
+| "Esta empresa de 40 trabajadores quiere revisar sus seguros y su convenio" | propuesta-empresa |
+| "Un cliente ha tenido una inundación en la nave" | gestion-siniestros |
+| "Al promotor X le falta la licencia, reclámasela" | seguimiento-clientes |
+| "Cualifica esta lista de constructoras" | prospeccion |
+| "Crea una skill para X" | constructor-agente-skills |
 
-## Casos de prueba con skill vs. sin skill
-Para cada skill operativa, 3–5 casos reales: ejecutar con y sin la skill y comparar.
-| Skill | Casos | Qué mirar |
-|---|---|---|
-| `propuesta-construccion` | 1 obra completa, 1 con datos incompletos, 1 Decenal sin informe OCT | No inventa primas; pide lo que falta; avisa de la Decenal |
-| `seguimiento-clientes` | 1ª petición, 2º recordatorio, propuesta sin respuesta | Un solo correo con todo; tono; siguiente paso con fecha |
-| `prospeccion` | Lista de 10 empresas del `sample-leads.json` | Usa el pipeline, no lo duplica; respeta la supresión |
+## Pruebas de integración (comunicación entre áreas)
+| Caso | Qué debe pasar |
+|---|---|
+| Propuesta de obra aceptada | Alta en cartera + empresa a la lista de supresión + línea en el registro |
+| Siniestro cerrado | Aviso a cartera para revisar en la renovación |
+| Correo de un prospecto ya cliente | Se trata como cliente, no como prospecto |
+| Renovación de obra terminada | Propone Decenal y fin de TRC |
 
-Instrucción que no mejora el resultado → se poda. Datos, definiciones y
-correcciones acumuladas no se podan.
+## Con skill vs. sin skill
+Para cada skill operativa, 3–5 casos reales: ejecutar con y sin ella y comparar.
+Lo que hay que vigilar siempre: no inventa cifras, no promete, no envía, pide lo
+que falta y deja el siguiente paso. Instrucción que no mejora el resultado →
+se poda. Datos, definiciones y correcciones no se podan.
 
 ## Revisión periódica
 - Tras cada corrección: añadirla con fecha a "Correcciones acumuladas".
+- Al confirmar una hipótesis: quitar la marca `[HIPÓTESIS]`.
 - Con cada versión nueva del modelo: repetir las pruebas con/sin skill.
 - Trimestral: buscar datos repetidos entre skills y moverlos a contexto.

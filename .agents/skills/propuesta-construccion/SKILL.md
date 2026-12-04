@@ -20,12 +20,15 @@ Contexto: `datos-agente` (datos que pide CASER, plantillas), `diseno-marca`
    aceptación: [PENDIENTE tu criterio; p. ej. excavaciones y sótanos, colindantes,
    zona inundable, demolición, estructuras singulares]. Separa lo que dice el
    documento de lo que es inferencia.
-3. **Solicitud a CASER** con los campos de `datos-agente`, y la lista de lo que
-   falta.
+3. **Ficha para el portal** con los campos de `datos-agente` en el orden en que
+   los pide, y la lista de lo que falta. Rubén tarifica; tú no.
 4. **Propuesta al cliente** solo con primas y franquicias de la tarificación
-   oficial; si aún no las hay, `[PENDIENTE tarificación]`.
+   que Rubén traiga del portal; si aún no las hay, `[PENDIENTE tarificación]`.
 5. **Decenal:** comprueba las condiciones de `definiciones-seguros` (OCT,
    recepción) y dilo expresamente si alguna no se cumple todavía.
+
+6. **Al cerrar:** estado en el registro; si se acepta, alta en `gestion-cartera`
+   y el promotor/constructor pasa a la lista de supresión de `prospeccion`.
 
 ## Criterio de negocio
 - Qué producto priorizas por tipo de cliente y por qué: [PENDIENTE].

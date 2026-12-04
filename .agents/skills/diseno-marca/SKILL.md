@@ -26,3 +26,7 @@ description: >
 - Cercano y profesional, de usted, frases cortas.
 - Firma: [PENDIENTE firma real].
 - Referencia de tono: correos reales en `agente/ejemplos/` [PENDIENTE subir 2–3].
+
+## Correos convencionales
+- Responder al concepto que se pregunta, sin relleno ni frases comerciales.
+- Si no hay dato confirmado, se dice que se consulta y cuándo se responde.
