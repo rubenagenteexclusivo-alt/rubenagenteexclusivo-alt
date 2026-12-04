@@ -23,9 +23,10 @@ contexto global.
    delegación a subagentes solo cuando una tarea grande lo requiera por
    paralelismo o aislamiento, no para duplicar perfiles por rol.
 2. **Separación de capas:**
-   - **Reglas globales (`CLAUDE.md`):** Mantén solo directrices breves y
+   - **Reglas globales (`AGENTS.md`):** Mantén solo directrices breves y
      transversales (incluida la regla de usar `Skill Creator` al crear o
-     actualizar skills).
+     actualizar skills). `CLAUDE.md` solo importa `AGENTS.md`, y
+     `.claude/skills` es un enlace a `.agents/skills/`: nunca dupliques contenido.
    - **Skills operativas (`SKILL.md`):** Definen cómo ejecutar flujos
      concretos (propuestas, correos, informes, etc.).
    - **Skills de contexto tipo "Lego":** Encapsulan información compartida que
@@ -62,6 +63,11 @@ Antes de redactar archivos definitivos, sintetiza en un esquema breve:
   criterio decide cada paso), indicando claramente cuándo usar scripts o
   herramientas auxiliares.
 
+- **Correcciones acumuladas:** toda skill operativa termina con esa sección.
+  Cada entrada lleva fecha, la regla y, si ayuda, el caso que la originó.
+- **Ejemplos reales:** viven en `agente/ejemplos/` (anonimizados) y se enlazan
+  desde la skill, no se copian dentro.
+
 ### Paso 3 — Modularización y reutilización (Niveles 4–5)
 - Extrae los elementos repetidos entre varias skills hacia skills dedicadas de
   **Datos**, **Diseño** o **Definiciones** para mantener una única fuente de
@@ -82,8 +88,8 @@ Al revisar o depurar un agente existente:
 ## Formato de entrega al usuario
 
 Cuando construyas o actualices un agente con esta skill, entrega siempre:
-1. **Arquitectura propuesta:** Árbol de carpetas (`CLAUDE.md` y carpetas de skills
-   operativas y de contexto).
+1. **Arquitectura propuesta:** Árbol de carpetas (`AGENTS.md` y carpetas de skills
+   operativas y de contexto en `.agents/skills/`).
 2. **Borradores listos de `SKILL.md`:** Con frontmatter (`name` y `description`
    clara para activación) e instrucciones concisas en lenguaje natural.
 3. **Plan de validación y poda:** Cómo probar el flujo y qué revisar en futuras

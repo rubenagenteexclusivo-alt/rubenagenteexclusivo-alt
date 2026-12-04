@@ -1,6 +1,9 @@
 # Diagnóstico Nivel 0 — Agente único para Agente Exclusivo CASER
 
-> Estado: **borrador basado en supuestos**. Se ha hecho a partir del README del
+> Estado: **cerrado el 2026-12-04**; se ha consolidado en `AGENTS.md` y
+> `.agents/skills/` (ver `agente/VALIDACION.md`). Se conserva como histórico.
+>
+> Original: **borrador basado en supuestos**. Se ha hecho a partir del README del
 > repositorio y de las herramientas conectadas a la cuenta. Las secciones marcadas
 > con ❓ hay que confirmarlas antes de redactar los `SKILL.md` definitivos (Nivel 1).
 
