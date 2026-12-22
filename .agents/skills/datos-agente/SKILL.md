@@ -32,6 +32,18 @@ description: >
   constructor, PEM, duración, tipo de obra, ubicación, licencia, OCT.
 - Flujo exacto de pantallas: [PENDIENTE: narrarlo una vez y anotarlo aquí].
 
+## Lectura de PDF (MarkItDown)
+1. Convierte: `markitdown "archivo.pdf" -o "agente/datos/convertidos/archivo.md"`
+   (crea antes la carpeta). El `.md` contiene datos de clientes: nunca fuera de
+   `agente/datos/`. Si falta el programa:
+   `pip install 'markitdown[pdf]==0.1.7'`.
+2. **Resultado vacío o casi vacío = PDF escaneado.** MarkItDown no hace OCR y no
+   avisa: lee las páginas del PDF como imagen.
+3. **Tablas:** puede juntar columnas o cambiar datos de celda. Antes de usar
+   primas, capitales, franquicias, fechas o números de póliza, compruébalos
+   viendo la página original. Si no coinciden, vale el PDF; si no se lee,
+   `[PENDIENTE]`.
+
 ## Registro de actividad (estado compartido entre áreas)
 Una línea por hecho, nunca se borra:
 `fecha · cliente · área · asunto · estado · siguiente paso · fecha siguiente paso · responsable`
