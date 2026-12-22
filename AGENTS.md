@@ -43,6 +43,8 @@ perfiles por rol. Subagentes solo para paralelismo o aislamiento.
 - Datos personales de clientes: solo para la tarea en curso; nunca en el
   repositorio (`agente/datos/` está excluido de git) ni en servicios externos
   no aprobados.
+- Todo PDF se convierte primero con MarkItDown, siguiendo "Lectura de PDF" de
+  `datos-agente`; las cifras se comprueban siempre contra el PDF original.
 
 ## Aprendizaje continuo
 - Cuando Rubén corrija un resultado, propón añadir la corrección, con fecha, a
